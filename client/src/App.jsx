@@ -5,6 +5,7 @@ import BoardHeader from './BoardHeader';
 import PostForm from './PostForm';
 
 
+
 import Header from './Header';
 
 function App() {
