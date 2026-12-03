@@ -3,6 +3,7 @@ import SpaceIcon from './assets/space.png'
 import Avatar from './assets/avatar.png'
 import BoardHeader from './BoardHeader';
 import PostForm from './PostForm';
+import AuthModal from './AuthModal';
 
 
 
@@ -12,6 +13,7 @@ function App() {
   return (
     <div>
       <Header/>
+      <AuthModal/>
       <BoardHeader/>
       <PostForm/>
       <div className='px-6 bg-reddit-dark text-reddit-text'>

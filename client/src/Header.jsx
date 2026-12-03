@@ -2,9 +2,27 @@ import Logo from './assets/logo.png'
 import {MagnifyingGlassIcon,BellIcon,ChatBubbleOvalLeftEllipsisIcon,PlusIcon,ChevronDownIcon,UserIcon,ArrowLongLeftIcon} from '@heroicons/react/24/solid'
 import Avatar from './assets/avatar.png'
 import Button from './Button';
-import { useState } from 'react';
+import { useState,useEffect,useRef } from 'react';
 function Header(){
 const [userDropdownVisibilityClass, setUserDropdownVisibilityClass] = useState('hidden')
+function useUserDropdown(ref){
+  useEffect(() => {
+
+    function handleClickOutside(event){
+      if (ref.current && !ref.current.contains(event.target)){
+        setUserDropdownVisibilityClass('hidden')
+      }
+    }
+
+    document.addEventListener( "mousedown", handleClickOutside)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  },[ref])
+
+}
+const userDropdownRef = useRef(null)
+useUserDropdown(userDropdownRef)
 function toggleUserDropDown(){
   if (userDropdownVisibilityClass === 'hidden'){
     setUserDropdownVisibilityClass('block');
@@ -30,13 +48,13 @@ return(
                   <PlusIcon className='text-gray-400 w-6 h-6 mx-2' />
         </button> */}
 
-        <div className='mx-2'>
+        <div className='mx-2 hidden sm:block'>
           <Button outline className="mr-1">Log In</Button> 
           <Button className="">Sign Up</Button>
         </div>
         
 
-        <button className='rounded-md flex ml-4 border border-gray-800' onClick={() => toggleUserDropDown()}>
+        <button className='rounded-md flex ml-4 border border-gray-800' onClick={() => toggleUserDropDown()} ref={userDropdownRef}>
           <UserIcon className='w-6 h-6 text-gray-400 m-1 mt-2'/>
 
           {/* <div className='w-8 h-8 bg-gray-600 rounded-md'> */}
